@@ -3,8 +3,13 @@
 [**selectattr**]() selects all entities that match a certain pattern and discards all others. Syntax: `input|selectattr(attribute, test inputs)`
 
 Examples:
-* Filter motion sensors from all binary sensors and list them. `{{ states.binary_sensor|selectattr('attributes.device_class', 'eq', 'motion')|list }}`. `states.binary_sensor` returns all motion sensors, `|selectattr(...)` filters the sensors that satisfy the test `'attributes.device_class', 'eq', 'motion'`: the device class is *eq*ual to motion.
-* Find all entities that are unavailable and display the time of the entity that most recently became unavailable. '{{ states|selectattr('') }}'
+* Filter motion sensors from all binary sensors and list them: 
+```
+{{ states.binary_sensor|selectattr('attributes.device_class', 'eq', 'motion')|list }}
+``` 
+`states.binary_sensor` returns all motion sensors, `|selectattr(...)` filters the sensors that satisfy the test `'attributes.device_class', 'eq', 'motion'`: the device class is *eq*ual to motion.
+* Find all entities that are unavailable and display the time of the entity that most recently became unavailable: 
+'{{ states|selectattr('state', 'in', ['unavailable','unknown','none'])|map(attribute='last_changed')|max }}'
 
 
 
